@@ -140,6 +140,7 @@ export default function StudioPage() {
         return;
       } else if (ext === "pdf") {
         const buffer = await file.arrayBuffer();
+        const fallbackBuffer = buffer.slice(0);
         let extracted = "";
         let pageNote = "";
         try {
@@ -150,8 +151,9 @@ export default function StudioPage() {
               ? `, ${pdfRes.twoColumnPages} two-column ${pdfRes.twoColumnPages === 1 ? "page" : "pages"} re-ordered`
               : "";
           pageNote = ` (${pdfRes.extractedPages}/${pdfRes.pageCount} pages${colInfo})`;
-        } catch {
-          extracted = extractBasicTextFromPdfBytes(buffer);
+        } catch (err) {
+          console.warn("pdf.js extraction failed, falling back to basic byte scan:", err);
+          extracted = extractBasicTextFromPdfBytes(fallbackBuffer);
         }
 
         if (extracted.trim().length > 80) {

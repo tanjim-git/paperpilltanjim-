@@ -95,13 +95,19 @@ export async function extractTextFromPdfFile(
   extractedPages: number;
   twoColumnPages: number;
 }> {
-  const pdfjsLib = await import("pdfjs-dist");
+  // Use the legacy build so Uint8Array.prototype.toHex and similar newer ES APIs
+  // are polyfilled across Electron, older Chromium/WebView, and Node.
+  const pdfjsLib = await import("pdfjs-dist/legacy/build/pdf.mjs");
   if (typeof window !== "undefined" && !pdfjsLib.GlobalWorkerOptions.workerSrc) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
   }
 
+  // Clone the buffer before handing it to pdf.js because the worker transfers
+  // (detaches) the underlying ArrayBuffer, which would break any caller fallback.
+  const dataCopy = new Uint8Array(buffer.slice(0));
+
   const loadingTask = pdfjsLib.getDocument({
-    data: new Uint8Array(buffer),
+    data: dataCopy,
     useSystemFonts: true,
   });
 
