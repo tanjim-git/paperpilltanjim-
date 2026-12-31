@@ -1,3 +1,15 @@
+PaperPill helps students, researchers, and anyone writing a paper turn a messy draft into a properly formatted document in seconds, right from their phone, for free.
+
+Instead of spending hours fixing tiny formatting rules by hand, you just open your draft and PaperPill:
+
+Finds formatting mistakes for you: Wrong font, bad margins, uneven spacing, broken headings, or messy tables and figures.
+Follows the exact rules your school or journal wants: Pick from 38 styles like APA, MLA, IEEE, Harvard, Chicago, or upload your university's own Word template.
+Checks your sources: Makes sure every source you mention in the paper is in your reference list (and vice versa), checks if any links or years are wrong, and warns you if a study was retracted.
+Re-formats with one tap: Fix mistakes one by one or tap Auto-Fix All, and switch from one style (like APA) to another (like IEEE) instantly.
+Lets you make quick edits: Tap the title, summary, or any paragraph to fix wording on the spot.
+Gives you ready-to-submit files: Export a clean Word file, a version showing every change made, a report of what was fixed, or files for LaTeX and reference apps like Zotero.
+Keeps your work private: No sign-up, no subscription, and your papers stay on your own phone.
+
 # PaperPill | Free Research Paper Formatter & Style Auditor
 
 Format unformatted research drafts (`.docx`, `.pdf`, `.tex`, `.bib`, `.ris`, or pasted text) into submission-ready manuscripts. **100% free, no paywall, no login required, and local-first by default.**
