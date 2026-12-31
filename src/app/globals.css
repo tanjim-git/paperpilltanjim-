@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Jade pebble morning palette:
+ *   #7B9669  Sage Jade (primary accent)
+ *   #404E3B  Deep Pine Olive (dark anchor, strong buttons, ink)
+ *   #6C8480  Misty Slate Teal (secondary neutral-cool accent)
+ *   #BAC8B1  Pebble Sage (soft highlights & borders)
+ *   #E6E6E6  Morning Stone (light neutral surface & dividers)
+ */
+@theme {
+  /* Remap primary accent scale to Jade pebble morning */
+  --color-indigo-50: #f3f6f0;
+  --color-indigo-100: #e6ece2;
+  --color-indigo-200: #bac8b1;
+  --color-indigo-300: #9eb295;
+  --color-indigo-400: #8ea780;
+  --color-indigo-500: #7b9669;
+  --color-indigo-600: #5d7450;
+  --color-indigo-700: #404e3b;
+  --color-indigo-800: #333f2f;
+  --color-indigo-900: #252e22;
+  --color-indigo-950: #171e15;
+
+  /* Harmonize neutral scale with Morning Stone (#E6E6E6), Misty Slate Teal (#6C8480) & Deep Pine Olive (#404E3B) */
+  --color-slate-50: #f5f6f4;
+  --color-slate-100: #e6e6e6;
+  --color-slate-200: #d5d9d2;
+  --color-slate-300: #bac8b1;
+  --color-slate-400: #849692;
+  --color-slate-500: #6c8480;
+  --color-slate-600: #536661;
+  --color-slate-700: #404e3b;
+  --color-slate-800: #2a3428;
+  --color-slate-900: #1b2319;
+  --color-slate-950: #111610;
+
+  /* Harmonize emerald status tints gently toward botanical jade */
+  --color-emerald-50: #f1f6ee;
+  --color-emerald-100: #dfe9d8;
+  --color-emerald-200: #bac8b1;
+  --color-emerald-300: #98b18a;
+  --color-emerald-400: #86a476;
+  --color-emerald-500: #7b9669;
+  --color-emerald-600: #5b744d;
+  --color-emerald-700: #404e3b;
+  --color-emerald-800: #33402f;
+  --color-emerald-900: #263023;
+}
+
+@theme inline {
+  --color-canvas: #f5f5f3;
+  --color-surface: #ffffff;
+  --color-surface-muted: #e6e6e6;
+  --color-border: #d5d9d2;
+  --color-border-strong: #bac8b1;
+  --color-ink: #1b2319;
+  --color-ink-secondary: #536661;
+  --color-ink-muted: #6c8480;
+  --color-accent: #7b9669;
+  --color-accent-hover: #5d7450;
+  --color-accent-soft: #f3f6f0;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: var(--font-source-serif), "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #f5f5f3;
+  color: #1b2319;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark html,
+.dark body,
+html.dark,
+html.dark body {
+  background-color: #111610;
+  color: #edf0ea;
+}
+
+/* Subtle architectural grid background for landing hero */
+.academic-grid {
+  background-image:
+    linear-gradient(to right, rgba(64, 78, 59, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(64, 78, 59, 0.055) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.dark .academic-grid {
+  background-image:
+    linear-gradient(to right, rgba(186, 200, 177, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(186, 200, 177, 0.07) 1px, transparent 1px);
+}
+
+/* Crisp paper surface shadow mimicking Overleaf PDF/manuscript canvas */
+.paper-sheet {
+  background: #ffffff;
+  box-shadow:
+    0 1px 2px rgba(27, 35, 25, 0.06),
+    0 10px 30px -12px rgba(27, 35, 25, 0.14);
+}
+
+.dark .paper-sheet {
+  background: #1d261b;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.45),
+    0 14px 36px -14px rgba(0, 0, 0, 0.65);
+}
+
+/* Force crisp warm print-paper readability inside dark mode when toggled */
+.dark .light-paper-override {
+  color: #1b2319 !important;
+  background-color: #fdfcf9 !important;
+  border-color: #d5d9d2 !important;
+}
+.dark .light-paper-override h1,
+.dark .light-paper-override h2,
+.dark .light-paper-override h3,
+.dark .light-paper-override strong {
+  color: #111610 !important;
+}
+.dark .light-paper-override p,
+.dark .light-paper-override td,
+.dark .light-paper-override span,
+.dark .light-paper-override figcaption {
+  color: #2a3428;
+}
+.dark .light-paper-override table,
+.dark .light-paper-override tr,
+.dark .light-paper-override .border-b,
+.dark .light-paper-override .border-t {
+  border-color: #d5d9d2 !important;
+}
+.dark .light-paper-override figure {
+  background-color: #f5f6f4 !important;
+  border-color: #bac8b1 !important;
+}
+.dark .light-paper-override textarea {
+  background-color: #f3f6f0 !important;
+  color: #1b2319 !important;
+}
+.dark .light-paper-override .bg-slate-100 {
+  background-color: #eceee9 !important;
+  color: #404e3b !important;
+}
+.dark .light-paper-override p[class*="bg-indigo-50"] {
+  background-color: #f3f6f0 !important;
+  color: #333f2f !important;
+}
+
+/* Custom sleek scrollbars for split-screen panes */
+.pane-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+.pane-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.pane-scroll::-webkit-scrollbar-thumb {
+  background: #bac8b1;
+  border-radius: 999px;
+}
+.pane-scroll::-webkit-scrollbar-thumb:hover {
+  background: #7b9669;
+}
+
+.dark .pane-scroll::-webkit-scrollbar-thumb {
+  background: #364333;
+}
+.dark .pane-scroll::-webkit-scrollbar-thumb:hover {
+  background: #6c8480;
+}
